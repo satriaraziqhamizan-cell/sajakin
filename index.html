@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAJAKIN — Platform Mikro-Sastra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1a1207;--ink2:#5a4e3a;--ink3:#9a8e7a;
+  --cream:#faf7f2;--cream2:#f0ead8;--cream3:#e8dfc8;
+  --gold:#c8a84b;--gold2:#a8882b;
+  --sage:#4a7c5c;
+  --rose:#c45a5a;
+  --r:14px;--r2:22px;
+}
+body{
+  background:#d8cdb0;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  padding:24px 16px;
+  font-family:'DM Sans',sans-serif;
+}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8a7a5a;font-family:'DM Sans',sans-serif}
+.phone{
+  width:360px;height:720px;
+  background:var(--cream);
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  border:2.5px solid #c0b08a;
+  box-shadow:0 24px 64px rgba(26,18,7,0.28),0 4px 12px rgba(26,18,7,0.12);
+}
+.screen{width:100%;height:100%;overflow:hidden;position:relative}
+.page{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:var(--cream);
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+}
+.page.active{display:flex}
+
+
+.splash-logo-img { width: 160px; height: auto; object-fit: contain; }
+.logo-img { height: 32px; width: auto; object-fit: contain; }
+
+/* ─── SPLASH ─── */
+#splash{background:var(--ink);justify-content:center;align-items:center;gap:12px}
+.splash-logo{font-family:'Playfair Display',serif;font-size:52px;color:var(--gold);letter-spacing:-2px}
+.splash-sub{font-size:11px;color:#6a5a3a;letter-spacing:4px;text-transform:uppercase}
+.splash-tag{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:#7a6a4a;margin-top:8px}
+.dot-pulse{width:6px;height:6px;background:var(--gold);border-radius:50%;margin-top:20px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(0.8)}}
+
+/* ─── ONBOARDING ─── */
+#onboard{background:var(--ink)}
+.ob-slides{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);width:300%}
+.ob-slide{width:33.333%;height:720px;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 32px 40px}
+.ob-ill{flex:1;display:flex;justify-content:center;align-items:center}
+.ob-num{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.ob-title{font-family:'Playfair Display',serif;font-size:30px;color:var(--cream);line-height:1.2;margin-bottom:10px}
+.ob-desc{font-size:14px;color:#7a6a4a;line-height:1.7;margin-bottom:20px}
+.ob-nav{display:flex;justify-content:space-between;align-items:center}
+.ob-dots{display:flex;gap:6px}
+.ob-dot{width:6px;height:6px;border-radius:3px;background:#3a3020;transition:all .3s}
+.ob-dot.on{width:22px;background:var(--gold)}
+.btn-ob{background:var(--gold);color:var(--ink);border:none;padding:12px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.btn-ob:hover{opacity:.85}
+
+/* ─── LOGIN / REGISTER ─── */
+#login,#register{background:var(--cream)}
+.login-top{background:var(--ink);padding:56px 32px 32px;flex-shrink:0}
+.login-logo{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold)}
+.login-welcome{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#6a5a3a;margin-top:4px}
+.login-form{padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.inp-label{font-size:11px;color:var(--ink2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.inp{width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--r);background:var(--cream2);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--gold)}
+.btn-p{width:100%;padding:14px;background:var(--ink);color:var(--cream);border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.btn-p:hover{opacity:.85}
+.btn-o{width:100%;padding:13px;background:transparent;color:var(--ink);border:1.5px solid var(--cream3);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+.btn-o:hover{background:var(--cream2)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--ink3);font-size:13px}
+.divider-line{flex:1;height:1px;background:var(--cream3)}
+.link-t{font-size:13px;color:var(--ink3);text-align:center}
+.link-t span{color:var(--gold);cursor:pointer;text-decoration:underline}
+
+/* ─── TOP BAR ─── */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 12px;flex-shrink:0}
+.tb-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink)}
+.tb-acts{display:flex;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--cream2);border:none;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s}
+.icon-btn:hover{background:var(--cream3)}
+.back-row{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--cream3);flex-shrink:0}
+.back-row .pg-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink)}
+
+/* ─── BOTTOM NAV ─── */
+.navbar{display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid var(--cream3);background:var(--cream);flex-shrink:0}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:.4;transition:opacity .2s;font-size:10px;color:var(--ink2)}
+.nb i{font-size:20px}
+.nb.on{opacity:1;color:var(--gold)}
+
+/* ─── HOME ─── */
+.search-bar{margin:0 20px 14px;display:flex;align-items:center;gap:8px;background:var(--cream2);border-radius:var(--r);padding:10px 16px;border:1.5px solid var(--cream3);transition:border-color .2s}
+.search-bar:focus-within{border-color:var(--gold)}
+.search-bar i{color:var(--ink3);font-size:18px}
+.search-bar input{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;width:100%}
+.scroll-row{display:flex;gap:10px;padding:0 20px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.scroll-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 18px;border-radius:100px;background:var(--cream2);font-size:13px;color:var(--ink2);cursor:pointer;border:1px solid var(--cream3);white-space:nowrap;transition:all .2s}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip:hover:not(.on){background:var(--cream3)}
+.sec-head{display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink)}
+.sec-link{font-size:12px;color:var(--gold);cursor:pointer}
+.sec-link:hover{text-decoration:underline}
+.ai-strip{margin:0 20px 20px;background:var(--ink);border-radius:var(--r2);padding:16px 18px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:opacity .2s}
+.ai-strip:hover{opacity:.9}
+.ai-ico{width:42px;height:42px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:20px;flex-shrink:0}
+.ai-lbl{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.ai-txt{font-family:'Playfair Display',serif;font-size:14px;color:var(--cream);line-height:1.3;margin-top:2px}
+
+/* ─── KARYA CARD ─── */
+.kcard{margin:0 20px 14px;background:var(--cream);border:1px solid var(--cream3);border-radius:var(--r2);padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kcard:hover{box-shadow:0 4px 20px rgba(26,18,7,.08)}
+.kcard:active{transform:scale(.98)}
+.kmeta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--cream3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:var(--ink2);flex-shrink:0}
+.kauthor{font-size:13px;font-weight:500;color:var(--ink)}
+.ktime{font-size:11px;color:var(--ink3);margin-top:1px}
+.kbadge{margin-left:auto;font-size:10px;background:var(--cream2);color:var(--gold2);padding:3px 10px;border-radius:100px;border:1px solid var(--cream3);white-space:nowrap}
+.ktitle{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.2;margin-bottom:10px}
+.kpreview{font-size:13px;color:var(--ink2);line-height:1.7;font-style:italic;border-left:2px solid var(--gold);padding-left:12px;margin-bottom:14px}
+.kacts{display:flex;gap:16px;align-items:center}
+.kact{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink3);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;padding:4px;border-radius:8px;transition:color .2s,background .2s}
+.kact:hover{background:var(--cream2)}
+.kact i{font-size:16px}
+.kact.liked{color:var(--rose)}
+.kact.saved{color:var(--gold)}
+
+/* ─── DETAIL ─── */
+#detail{overflow-y:auto}
+.dtl-body{padding:24px 20px;flex:1}
+.dtl-genre{font-size:10px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}
+.dtl-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--ink);line-height:1.2;margin-bottom:20px}
+.dtl-author{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--cream3)}
+.dtl-isi{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink2);line-height:2.4;font-style:italic;white-space:pre-line}
+.dtl-acts{display:flex;justify-content:space-around;padding:16px 20px;border-top:1px solid var(--cream3);background:var(--cream);flex-shrink:0}
+.dtl-act{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--ink3);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;padding:6px 10px;border-radius:10px;transition:background .2s,color .2s}
+.dtl-act:hover{background:var(--cream2)}
+.dtl-act i{font-size:22px}
+.dtl-act.liked{color:var(--rose)}
+.dtl-act.saved{color:var(--gold)}
+
+/* ─── KOMENTAR PANEL ─── */
+#komentar{overflow-y:auto;background:var(--cream)}
+.kmt-item{padding:14px 20px;border-bottom:1px solid var(--cream3);display:flex;gap:12px}
+.kmt-ava{width:36px;height:36px;border-radius:50%;background:var(--cream3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--ink2);flex-shrink:0}
+.kmt-name{font-size:13px;font-weight:500;color:var(--ink)}
+.kmt-time{font-size:11px;color:var(--ink3);margin-left:6px}
+.kmt-text{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.6}
+.kmt-footer{display:flex;gap:12px;margin-top:6px}
+.kmt-act{font-size:12px;color:var(--ink3);cursor:pointer;display:flex;align-items:center;gap:4px;border:none;background:none;font-family:'DM Sans',sans-serif;padding:2px}
+.kmt-act:hover{color:var(--ink)}
+.kmt-act.liked{color:var(--rose)}
+.kmt-input-wrap{padding:12px 20px;border-top:1px solid var(--cream3);background:var(--cream);display:flex;gap:10px;align-items:center;flex-shrink:0}
+.kmt-inp{flex:1;padding:10px 14px;border:1.5px solid var(--cream3);border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--cream2);outline:none;transition:border-color .2s}
+.kmt-inp:focus{border-color:var(--gold)}
+.kmt-send{width:38px;height:38px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:18px;flex-shrink:0;transition:opacity .2s}
+.kmt-send:hover{opacity:.85}
+
+/* ─── WRITE ─── */
+#write{overflow-y:auto}
+.wr-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--cream3);flex-shrink:0}
+.wr-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink)}
+.wr-actions{display:flex;gap:8px;align-items:center}
+.btn-draft{background:transparent;color:var(--ink2);border:1.5px solid var(--cream3);padding:7px 16px;border-radius:100px;font-size:13px;cursor:pointer;transition:background .2s}
+.btn-draft:hover{background:var(--cream2)}
+.btn-pub{background:var(--gold);color:var(--ink);border:none;padding:8px 22px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.btn-pub:hover{opacity:.85}
+.wr-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:14px}
+.genre-row{display:flex;gap:8px;flex-wrap:wrap}
+.gtag{padding:6px 14px;border-radius:100px;background:var(--cream2);font-size:12px;color:var(--ink2);cursor:pointer;border:1px solid var(--cream3);transition:all .2s}
+.gtag.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.gtag:hover:not(.on){background:var(--cream3)}
+.wr-inp{width:100%;border:none;background:transparent;font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);outline:none;resize:none}
+.wr-inp::placeholder{color:var(--cream3);font-family:'DM Sans',sans-serif;font-size:16px}
+.wr-div{height:1px;background:var(--cream3)}
+.wr-area{width:100%;border:none;background:transparent;font-family:'Playfair Display',serif;font-size:16px;color:var(--ink2);line-height:2.1;outline:none;resize:none;font-style:italic;min-height:180px}
+.wr-area::placeholder{color:var(--cream3);font-style:normal;font-family:'DM Sans',sans-serif;font-size:13px}
+.char-count{font-size:12px;color:var(--ink3);text-align:right}
+.char-count.warn{color:var(--rose)}
+.ai-box{background:var(--ink);border-radius:var(--r2);padding:18px}
+.ai-box-lbl{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.ai-analyze-btn{background:var(--gold);color:var(--ink);border:none;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.ai-m{margin-bottom:10px}
+.ai-ml{display:flex;justify-content:space-between;font-size:12px;color:#c8c0b0;margin-bottom:5px}
+.ai-bar-bg{height:4px;background:#3a3020;border-radius:2px}
+.ai-bar-fg{height:100%;border-radius:2px;background:var(--gold);transition:width .6s ease}
+
+/* ─── SUCCESS ─── */
+#success{justify-content:center;align-items:center;padding:40px;text-align:center;gap:16px}
+.suc-ico{width:80px;height:80px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px}
+
+/* ─── PETA ─── */
+#peta{overflow-y:auto}
+.peta-body{padding:16px 20px;flex:1}
+.wcard{display:flex;align-items:center;gap:14px;padding:14px;background:var(--cream);border:1px solid var(--cream3);border-radius:var(--r);margin-bottom:10px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.wcard:hover{background:var(--cream2);box-shadow:0 2px 12px rgba(26,18,7,.06)}
+.wico{width:44px;height:44px;border-radius:12px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--ink2)}
+.wname{font-size:14px;font-weight:500;color:var(--ink)}
+.wstats{font-size:12px;color:var(--ink3);margin-top:2px}
+.map-dot{cursor:pointer;transition:r .2s}
+.map-dot:hover{r:14}
+.map-tooltip{pointer-events:none;opacity:0;transition:opacity .2s}
+.map-tooltip.show{opacity:1}
+
+/* ─── WILAYAH DETAIL ─── */
+#wilayah{overflow-y:auto}
+.wil-hero{background:var(--ink);padding:24px 20px;color:var(--cream)}
+.wil-tag{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.wil-name{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:4px}
+.wil-sub{font-size:13px;color:#7a6a4a}
+.wil-stats{display:flex;gap:0;margin-top:16px}
+.wil-stat{flex:1;text-align:center;border-right:1px solid #3a3020}
+.wil-stat:last-child{border-right:none}
+.wil-stat-n{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold)}
+.wil-stat-l{font-size:11px;color:#7a6a4a;margin-top:2px}
+
+/* ─── METER ─── */
+#meter{overflow-y:auto}
+.meter-body{padding:20px;flex:1}
+.lv-card{background:var(--ink);border-radius:var(--r2);padding:24px;margin-bottom:20px}
+.lv-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,168,75,.15);padding:5px 14px;border-radius:100px;margin-bottom:12px}
+.lv-badge span{font-size:11px;color:var(--gold);letter-spacing:1px}
+.lv-name{font-family:'Playfair Display',serif;font-size:26px;color:var(--cream);margin-bottom:4px}
+.lv-sub{font-size:13px;color:#7a6a4a;margin-bottom:20px}
+.lv-bar-bg{height:8px;background:#3a3020;border-radius:4px;margin-bottom:8px}
+.lv-bar-fg{height:100%;width:73%;border-radius:4px;background:var(--gold)}
+.lv-labels{display:flex;justify-content:space-between;font-size:12px;color:#7a6a4a}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stat-c{background:var(--cream2);border-radius:var(--r);padding:16px;text-align:center;border:1px solid var(--cream3)}
+.stat-n{font-family:'Playfair Display',serif;font-size:28px;color:var(--ink)}
+.stat-l{font-size:12px;color:var(--ink3);margin-top:2px}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.badge-c{background:var(--cream2);border-radius:var(--r);padding:12px 8px;text-align:center;border:1px solid var(--cream3);cursor:pointer;transition:transform .15s}
+.badge-c:hover:not([style*="opacity:.35"]){transform:scale(1.03)}
+.badge-ico{font-size:26px;margin-bottom:4px}
+.badge-n{font-size:10px;color:var(--ink2);line-height:1.3}
+.leaderboard{margin-top:20px}
+.lb-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px}
+.lb-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--cream2);border-radius:var(--r);margin-bottom:8px;border:1px solid var(--cream3)}
+.lb-rank{width:24px;font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);text-align:center;font-weight:600}
+.lb-name{flex:1;font-size:14px;color:var(--ink);font-weight:500}
+.lb-xp{font-size:12px;color:var(--ink3)}
+
+/* ─── NOTIF ─── */
+#notif{overflow-y:auto}
+.notif-item{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--cream3);cursor:pointer;transition:background .2s}
+.notif-item:hover{background:var(--cream2)}
+.notif-item.read{opacity:.65}
+.notif-ava{width:42px;height:42px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--ink2);flex-shrink:0}
+.notif-txt{flex:1;font-size:13px;color:var(--ink2);line-height:1.6}
+.notif-txt strong{color:var(--ink);font-weight:500}
+.notif-time{font-size:11px;color:var(--ink3);margin-top:3px}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
+.notif-badge{background:var(--rose);color:#fff;font-size:9px;font-weight:500;padding:1px 6px;border-radius:100px;position:absolute;top:-2px;right:-2px}
+
+/* ─── PROFIL ─── */
+#profil,#karya-saya,#draft-saya,#pengaturan{overflow-y:auto}
+.ph{background:var(--ink);padding:40px 20px 24px;text-align:center}
+.ph-ava{width:76px;height:76px;border-radius:50%;background:var(--gold);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:30px;color:var(--ink);cursor:pointer;transition:opacity .2s;position:relative}
+.ph-ava:hover{opacity:.85}
+.ph-name{font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)}
+.ph-bio{font-size:13px;color:#7a6a4a;margin-top:4px;font-style:italic}
+.ph-stats{display:flex;justify-content:center;gap:36px;margin-top:20px}
+.ph-stat-n{font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)}
+.ph-stat-l{font-size:11px;color:#7a6a4a;margin-top:2px}
+.ph-stat-wrap{cursor:pointer;text-align:center;transition:opacity .2s}
+.ph-stat-wrap:hover{opacity:.8}
+.menu-body{padding:8px 20px}
+.menu-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--cream3);cursor:pointer;transition:background .2s}
+.menu-row:hover{background:var(--cream2);margin:0 -20px;padding-left:20px;padding-right:20px}
+.menu-row i{font-size:20px;color:var(--ink2)}
+.menu-row .mt{flex:1;font-size:14px;color:var(--ink)}
+.menu-row .arr{color:var(--ink3);font-size:16px}
+.logout i,.logout .mt{color:var(--rose)!important}
+
+/* ─── KARYA SAYA ─── */
+.karya-list .kcard{margin:0 0 14px}
+.karya-list{padding:16px 20px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;text-align:center;gap:12px;color:var(--ink3)}
+.empty-state i{font-size:48px;opacity:.3}
+.empty-state p{font-size:14px;line-height:1.6}
+
+/* ─── PENGATURAN ─── */
+.set-section{padding:16px 20px}
+.set-title{font-size:11px;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.set-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--cream3)}
+.set-row:last-child{border-bottom:none}
+.set-label{flex:1;font-size:14px;color:var(--ink)}
+.set-sub{font-size:12px;color:var(--ink3);margin-top:2px}
+.toggle{width:44px;height:24px;border-radius:12px;background:var(--cream3);position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--gold)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle.on::after{left:23px}
+.set-inp{width:100%;padding:10px 14px;border:1.5px solid var(--cream3);border-radius:var(--r);background:var(--cream2);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;margin-top:6px}
+.set-inp:focus{border-color:var(--gold)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);padding:10px 20px;border-radius:100px;font-size:13px;font-family:'DM Sans',sans-serif;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── MODAL ─── */
+.modal-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(26,18,7,.5);z-index:100;display:none;align-items:flex-end}
+.modal-overlay.show{display:flex}
+.modal-sheet{background:var(--cream);border-radius:24px 24px 0 0;padding:20px;width:100%;max-height:80%}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--cream3);margin:0 auto 16px}
+.modal-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin-bottom:14px}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--cream2);border-radius:var(--r);border:1px solid var(--cream3);cursor:pointer;font-size:14px;color:var(--ink);font-family:'DM Sans',sans-serif;transition:background .2s}
+.share-btn:hover{background:var(--cream3)}
+.share-btn i{font-size:20px;color:var(--ink2)}
+
+/* ─── LOGOUT CONFIRM ─── */
+.modal-sheet .btn-p{background:var(--rose)}
+
+/* ─── SEARCH RESULTS ─── */
+.search-result-item{display:flex;gap:12px;padding:12px 20px;border-bottom:1px solid var(--cream3);cursor:pointer;align-items:center;transition:background .2s}
+.search-result-item:hover{background:var(--cream2)}
+.sr-ico{width:40px;height:40px;border-radius:10px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;color:var(--ink2);flex-shrink:0;border:1px solid var(--cream3)}
+.sr-title{font-size:14px;font-weight:500;color:var(--ink)}
+.sr-meta{font-size:12px;color:var(--ink3);margin-top:2px}
+
+/* ─── LOGO IMAGE ─── */
+.logo-img{height:28px;object-fit:contain;display:block}
+.logo-img-sm{height:22px;object-fit:contain;display:block}
+.logo-img-lg{height:40px;object-fit:contain;display:block}
+.splash-logo-img{height:80px;object-fit:contain;display:block;margin-bottom:8px}
+
+.search-empty{padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px}
+
+/* ─── AI REKOMENDASI ─── */
+#ai-reko{overflow-y:auto;background:var(--cream)}
+.ai-hero{background:var(--ink);padding:20px;flex-shrink:0}
+.ai-hero-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ai-hero-ico{width:48px;height:48px;border-radius:14px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:22px;flex-shrink:0}
+.ai-hero-lbl{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.ai-hero-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);line-height:1.3;margin-top:2px}
+.ai-reason-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ai-reason-row::-webkit-scrollbar{display:none}
+.ai-reason-chip{flex-shrink:0;padding:5px 14px;border-radius:100px;background:rgba(200,168,75,.15);border:1px solid rgba(200,168,75,.3);font-size:11px;color:var(--gold);white-space:nowrap}
+.ai-mood-bar{display:flex;gap:8px;padding:16px 20px;border-bottom:1px solid var(--cream3);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.ai-mood-bar::-webkit-scrollbar{display:none}
+.ai-mood{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;opacity:.5;transition:opacity .2s;padding:4px 6px;border-radius:12px}
+.ai-mood.on{opacity:1;background:var(--cream2)}
+.ai-mood-emo{font-size:22px}
+.ai-mood-lbl{font-size:10px;color:var(--ink2);white-space:nowrap}
+.ai-reko-section{padding:16px 20px}
+.ai-reko-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ai-reko-head i{font-size:16px;color:var(--gold)}
+.ai-reko-head-txt{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink)}
+.ai-feat-card{background:var(--ink);border-radius:var(--r2);padding:18px;margin-bottom:14px;cursor:pointer;transition:opacity .2s}
+.ai-feat-card:hover{opacity:.9}
+.ai-feat-tag{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ai-feat-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:8px}
+.ai-feat-preview{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#9a8e7a;line-height:1.7;margin-bottom:14px;border-left:2px solid var(--gold);padding-left:10px}
+.ai-feat-meta{display:flex;align-items:center;justify-content:space-between}
+.ai-feat-author{display:flex;align-items:center;gap:8px}
+.ai-feat-ava{width:28px;height:28px;border-radius:50%;background:rgba(200,168,75,.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;color:var(--gold)}
+.ai-feat-name{font-size:12px;color:#9a8e7a}
+.ai-match{font-size:11px;color:var(--gold);background:rgba(200,168,75,.15);padding:3px 10px;border-radius:100px}
+.ai-why{background:rgba(200,168,75,.08);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#9a8e7a;line-height:1.6;border-left:2px solid rgba(200,168,75,.4)}
+.ai-why strong{color:var(--gold)}
+
+/* ─── LIHAT SEMUA ─── */
+#lihat-semua{overflow-y:auto;background:var(--cream)}
+.ls-filter{padding:12px 20px;border-bottom:1px solid var(--cream3);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.ls-filter::-webkit-scrollbar{display:none}
+.ls-sort-row{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid var(--cream3);flex-shrink:0}
+.ls-count{font-size:12px;color:var(--ink3)}
+.ls-sort{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;background:var(--cream2);padding:5px 12px;border-radius:100px;border:1px solid var(--cream3)}
+.ls-sort i{font-size:14px}
+.ls-body{padding:16px 20px}
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone-label">SAJAKIN — Prototype Interaktif</div>
+  <div class="phone">
+    <div class="screen">
+
+      <!-- TOAST -->
+      <div class="toast" id="toast"></div>
+
+      <!-- AI REKOMENDASI -->
+      <div class="page" id="ai-reko">
+        <div class="ai-hero">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <button class="icon-btn" style="background:rgba(255,255,255,.08);color:var(--cream)" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+            <div>
+              <div style="font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase">AI CURATED</div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--cream)">Rekomendasi Untukmu</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div class="ai-hero-ico"><i class="ti ti-sparkles"></i></div>
+            <div style="flex:1">
+              <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--cream);line-height:1.5;margin-bottom:10px">Berdasarkan selera puitismu, SAJAKIN AI menyiapkan <em>5 karya pilihan</em> untuk hari ini.</div>
+              <div class="ai-reason-row">
+                <div class="ai-reason-chip">💭 Rindu & Nostalgia</div>
+                <div class="ai-reason-chip">🌿 Alam Nusantara</div>
+                <div class="ai-reason-chip">✍️ Puisi Minimalis</div>
+                <div class="ai-reason-chip">🌃 Urban Melankoli</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mood Selector -->
+        <div style="padding:14px 20px 10px;flex-shrink:0;border-bottom:1px solid var(--cream3)">
+          <div style="font-size:11px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Suasana Hatimu Sekarang</div>
+          <div class="ai-mood-bar">
+            <div class="ai-mood on" onclick="selectMood(this,'Tenang')"><div class="ai-mood-emo">😌</div><div class="ai-mood-lbl">Tenang</div></div>
+            <div class="ai-mood" onclick="selectMood(this,'Rindu')"><div class="ai-mood-emo">🥺</div><div class="ai-mood-lbl">Rindu</div></div>
+            <div class="ai-mood" onclick="selectMood(this,'Gembira')"><div class="ai-mood-emo">😊</div><div class="ai-mood-lbl">Gembira</div></div>
+            <div class="ai-mood" onclick="selectMood(this,'Melankoli')"><div class="ai-mood-emo">🌧️</div><div class="ai-mood-lbl">Melankoli</div></div>
+            <div class="ai-mood" onclick="selectMood(this,'Semangat')"><div class="ai-mood-emo">🔥</div><div class="ai-mood-lbl">Semangat</div></div>
+            <div class="ai-mood" onclick="selectMood(this,'Damai')"><div class="ai-mood-emo">🌿</div><div class="ai-mood-lbl">Damai</div></div>
+          </div>
+        </div>
+
+        <!-- Featured Pick -->
+        <div class="ai-reko-section">
+          <div class="ai-reko-head"><i class="ti ti-crown"></i><div class="ai-reko-head-txt">Pilihan Utama AI</div></div>
+          <div class="ai-feat-card" onclick="openDetail('fragmentasi')">
+            <div class="ai-feat-tag">✦ 98% cocok dengan seleramu</div>
+            <div class="ai-feat-title">Fragmentasi Rindu</div>
+            <div class="ai-feat-preview">"Jika rindu bisa dilipat, ia adalah selimut yang terlalu pendek untuk malam yang panjang..."</div>
+            <div class="ai-feat-meta">
+              <div class="ai-feat-author">
+                <div class="ai-feat-ava">B</div>
+                <div class="ai-feat-name">Baskara Putra · Puisi Minimalis</div>
+              </div>
+              <div class="ai-match">98%</div>
+            </div>
+            <div class="ai-why">✦ <strong>Mengapa direkomendasikan:</strong> Sesuai pola bacaanmu — puisi ringan dengan diksi kuat dan tema kerinduan yang kamu sukai.</div>
+          </div>
+
+          <!-- Other picks -->
+          <div class="ai-reko-head" style="margin-top:8px"><i class="ti ti-stars"></i><div class="ai-reko-head-txt">Pilihan Lainnya</div></div>
+
+          <div class="kcard" onclick="openDetail('senja')" style="margin:0 0 12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="kmeta" style="margin:0">
+                <div class="ava">D</div>
+                <div><div class="kauthor">Dian Pertiwi</div><div class="ktime">Puisi · Senja</div></div>
+              </div>
+              <div class="ai-match" style="background:rgba(74,124,92,.12);color:var(--sage);border:1px solid rgba(74,124,92,.2)">94%</div>
+            </div>
+            <div class="ktitle">Senja di Pelabuhan Kecil</div>
+            <div class="kpreview">"Kapal-kapal itu tidak pernah benar-benar pergi. Mereka hanya memilih sisi lain dari langit..."</div>
+            <div style="font-size:11px;color:var(--ink3);font-style:italic">✦ Cocok karena: tema perpisahan & puisi naratif</div>
+          </div>
+
+          <div class="kcard" onclick="openDetail('kota')" style="margin:0 0 12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="kmeta" style="margin:0">
+                <div class="ava">L</div>
+                <div><div class="kauthor">Lara S. Orantisi</div><div class="ktime">Balada · Urban</div></div>
+              </div>
+              <div class="ai-match" style="background:rgba(74,124,92,.12);color:var(--sage);border:1px solid rgba(74,124,92,.2)">91%</div>
+            </div>
+            <div class="ktitle">Kota Tanpa Nama</div>
+            <div class="kpreview">"Aku berjalan di antara nama-nama jalan yang tidak pernah sungguh-sungguh aku hafal..."</div>
+            <div style="font-size:11px;color:var(--ink3);font-style:italic">✦ Cocok karena: melankoli urban yang kamu nikmati</div>
+          </div>
+
+          <div class="kcard" onclick="openDetail('sepi')" style="margin:0 0 12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="kmeta" style="margin:0">
+                <div class="ava">R</div>
+                <div><div class="kauthor">Rendra W.</div><div class="ktime">Pantun · Tradisional</div></div>
+              </div>
+              <div class="ai-match" style="background:rgba(74,124,92,.12);color:var(--sage);border:1px solid rgba(74,124,92,.2)">87%</div>
+            </div>
+            <div class="ktitle">Sepi yang Berdenting</div>
+            <div class="kpreview">"Kalau ada jarum yang patah, jangan simpan di dalam peti..."</div>
+            <div style="font-size:11px;color:var(--ink3);font-style:italic">✦ Cocok karena: eksplorasi sastra Nusantara</div>
+          </div>
+
+          <!-- AI insight box -->
+          <div style="background:var(--ink);border-radius:var(--r2);padding:16px;margin-top:4px">
+            <div style="font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Insight Selera Kamu</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:12px;color:#c8c0b0">Puisi Lirik</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:80px;height:4px;background:#3a3020;border-radius:2px"><div style="width:88%;height:100%;background:var(--gold);border-radius:2px"></div></div>
+                  <span style="font-size:11px;color:var(--gold)">88%</span>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:12px;color:#c8c0b0">Tema Kerinduan</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:80px;height:4px;background:#3a3020;border-radius:2px"><div style="width:75%;height:100%;background:var(--gold);border-radius:2px"></div></div>
+                  <span style="font-size:11px;color:var(--gold)">75%</span>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:12px;color:#c8c0b0">Diksi Minimalis</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:80px;height:4px;background:#3a3020;border-radius:2px"><div style="width:65%;height:100%;background:var(--gold);border-radius:2px"></div></div>
+                  <span style="font-size:11px;color:var(--gold)">65%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="height:20px"></div>
+        </div>
+      </div>
+
+      <!-- LIHAT SEMUA KARYA -->
+      <div class="page" id="lihat-semua">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Semua Karya Terbaru</div>
+        </div>
+        <div class="ls-filter" id="lsChips">
+          <div class="chip on" onclick="filterLS(this,'Semua')">Semua</div>
+          <div class="chip" onclick="filterLS(this,'Puisi')">Puisi</div>
+          <div class="chip" onclick="filterLS(this,'Cerpen')">Cerpen</div>
+          <div class="chip" onclick="filterLS(this,'Pantun')">Pantun</div>
+          <div class="chip" onclick="filterLS(this,'Esai')">Esai</div>
+          <div class="chip" onclick="filterLS(this,'Balada')">Balada</div>
+        </div>
+        <div class="ls-sort-row">
+          <div class="ls-count" id="lsCount">Menampilkan 8 karya</div>
+          <div class="ls-sort" onclick="cycleLsSort()"><i class="ti ti-arrows-sort"></i><span id="lsSortLabel">Terbaru</span></div>
+        </div>
+        <div class="ls-body" id="lsBody">
+          <div style="height:16px"></div>
+        </div>
+      </div>
+
+      <!-- SHARE MODAL -->
+      <div class="modal-overlay" id="shareModal" onclick="closeModal('shareModal')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-handle"></div>
+          <div class="modal-title">Bagikan Karya</div>
+          <div class="share-grid">
+            <button class="share-btn" onclick="shareAction('Link disalin!')"><i class="ti ti-link"></i>Salin Link</button>
+            <button class="share-btn" onclick="shareAction('Dibagikan ke WhatsApp!')"><i class="ti ti-brand-whatsapp" style="color:#25d366"></i>WhatsApp</button>
+            <button class="share-btn" onclick="shareAction('Dibagikan ke Instagram!')"><i class="ti ti-brand-instagram" style="color:#e1306c"></i>Instagram</button>
+            <button class="share-btn" onclick="shareAction('Dibagikan ke Twitter!')"><i class="ti ti-brand-x"></i>Twitter/X</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGOUT MODAL -->
+      <div class="modal-overlay" id="logoutModal" onclick="closeModal('logoutModal')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-handle"></div>
+          <div class="modal-title">Keluar Akun?</div>
+          <div style="font-size:14px;color:var(--ink2);margin-bottom:20px;line-height:1.6">Kamu yakin ingin keluar dari akunmu sebagai <strong>Satria</strong>?</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn-p" onclick="doLogout()">Ya, Keluar</button>
+            <button class="btn-o" onclick="closeModal('logoutModal')">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BADGE MODAL -->
+      <div class="modal-overlay" id="badgeModal" onclick="closeModal('badgeModal')">
+        <div class="modal-sheet" onclick="event.stopPropagation()" id="badgeModalContent"></div>
+      </div>
+
+      <!-- SPLASH -->
+      <div class="page active" id="splash">
+        <img src="data:image/png;base64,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" class="splash-logo-img" alt="SAJAKIN" style="filter:none;-webkit-filter:none;">
+        <div class="splash-sub">Platform Mikro-Sastra</div>
+        <div class="splash-tag">"Temukan Karya, Temukan Makna"</div>
+        <div class="dot-pulse"></div>
+      </div>
+
+      <!-- ONBOARDING -->
+      <div class="page" id="onboard">
+        <div class="ob-slides" id="ob-slides">
+          <div class="ob-slide">
+            <div class="ob-ill">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                <rect x="24" y="30" width="132" height="100" rx="10" fill="#3a3020"/>
+                <rect x="38" y="48" width="104" height="10" rx="5" fill="#c8a84b" opacity=".8"/>
+                <rect x="38" y="64" width="88" height="7" rx="3.5" fill="#5a4e3a"/>
+                <rect x="38" y="77" width="96" height="7" rx="3.5" fill="#5a4e3a"/>
+                <rect x="38" y="90" width="72" height="7" rx="3.5" fill="#5a4e3a"/>
+                <rect x="38" y="108" width="48" height="6" rx="3" fill="#c8a84b" opacity=".5"/>
+                <circle cx="140" cy="140" r="22" fill="#c8a84b" opacity=".12"/>
+                <circle cx="140" cy="140" r="12" fill="#c8a84b" opacity=".25"/>
+              </svg>
+            </div>
+            <div class="ob-num">01 / 03</div>
+            <div class="ob-title">Nikmati Mikro-Sastra</div>
+            <div class="ob-desc">Karya singkat, makna dalam. Temukan puisi, pantun, dan cerpen dari seluruh Nusantara.</div>
+            <div class="ob-nav">
+              <div class="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+              <button class="btn-ob" onclick="nextSlide()">Lanjut</button>
+            </div>
+          </div>
+          <div class="ob-slide">
+            <div class="ob-ill">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                <circle cx="90" cy="80" r="46" fill="#3a3020"/>
+                <path d="M66 80 Q90 58 114 80 Q90 102 66 80" fill="#c8a84b" opacity=".85"/>
+                <circle cx="90" cy="80" r="10" fill="#c8a84b"/>
+                <line x1="90" y1="34" x2="90" y2="22" stroke="#c8a84b" stroke-width="2.5" opacity=".5"/>
+                <line x1="130" y1="56" x2="139" y2="47" stroke="#c8a84b" stroke-width="2.5" opacity=".5"/>
+                <line x1="130" y1="104" x2="139" y2="113" stroke="#c8a84b" stroke-width="2.5" opacity=".5"/>
+                <line x1="50" y1="56" x2="41" y2="47" stroke="#c8a84b" stroke-width="2.5" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="ob-num">02 / 03</div>
+            <div class="ob-title">AI Memahami Seleramu</div>
+            <div class="ob-desc">Algoritma rekomendasi cerdas menyajikan karya yang paling resonan dengan jiwamu.</div>
+            <div class="ob-nav">
+              <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
+              <button class="btn-ob" onclick="nextSlide()">Lanjut</button>
+            </div>
+          </div>
+          <div class="ob-slide">
+            <div class="ob-ill">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                <circle cx="90" cy="68" r="26" fill="#3a3020"/>
+                <circle cx="44" cy="104" r="20" fill="#3a3020"/>
+                <circle cx="136" cy="104" r="20" fill="#3a3020"/>
+                <line x1="90" y1="94" x2="64" y2="104" stroke="#c8a84b" stroke-width="2" opacity=".6"/>
+                <line x1="90" y1="94" x2="116" y2="104" stroke="#c8a84b" stroke-width="2" opacity=".6"/>
+                <rect x="78" y="60" width="24" height="16" rx="5" fill="#c8a84b" opacity=".75"/>
+              </svg>
+            </div>
+            <div class="ob-num">03 / 03</div>
+            <div class="ob-title">Komunitas Penulis</div>
+            <div class="ob-desc">Tulis, bagikan, dan berkembang bersama ribuan sastrawan dari seluruh Indonesia.</div>
+            <div class="ob-nav">
+              <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div></div>
+              <button class="btn-ob" onclick="goPage('login')">Mulai →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="page" id="login">
+        <div class="login-top">
+          <img src="data:image/png;base64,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" class="logo-img-lg" alt="SAJAKIN" style="filter:brightness(0) invert(1);margin-bottom:4px">
+          <div class="login-welcome">Selamat datang kembali, penyair.</div>
+        </div>
+        <div class="login-form">
+          <div>
+            <div class="inp-label">Email</div>
+            <input class="inp" type="email" placeholder="nama@email.com" id="loginEmail">
+          </div>
+          <div>
+            <div class="inp-label">Kata Sandi</div>
+            <input class="inp" type="password" placeholder="••••••••" id="loginPass">
+          </div>
+          <button class="btn-p" onclick="doLogin()">Masuk</button>
+          <div class="divider"><div class="divider-line"></div>atau<div class="divider-line"></div></div>
+          <button class="btn-o" onclick="goPage('home')">
+            <i class="ti ti-brand-google"></i> Masuk dengan Google
+          </button>
+          <div class="link-t">Belum punya akun? <span onclick="goPage('register')">Daftar sekarang</span></div>
+          <div class="link-t"><span onclick="showToast('Link reset password telah dikirim ke email!')">Lupa kata sandi?</span></div>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="page" id="register">
+        <div class="login-top">
+          <img src="data:image/png;base64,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" class="logo-img-lg" alt="SAJAKIN" style="filter:brightness(0) invert(1);margin-bottom:4px">
+          <div class="login-welcome">Bergabunglah, sastrawan baru.</div>
+        </div>
+        <div class="login-form">
+          <div>
+            <div class="inp-label">Nama Pena</div>
+            <input class="inp" type="text" placeholder="Nama yang akan tampil...">
+          </div>
+          <div>
+            <div class="inp-label">Email</div>
+            <input class="inp" type="email" placeholder="nama@email.com">
+          </div>
+          <div>
+            <div class="inp-label">Kata Sandi</div>
+            <input class="inp" type="password" placeholder="Min. 8 karakter">
+          </div>
+          <button class="btn-p" onclick="goPage('home');showToast('Selamat datang di SAJAKIN! 🎉')">Daftar & Mulai Menulis</button>
+          <div class="divider"><div class="divider-line"></div>atau<div class="divider-line"></div></div>
+          <button class="btn-o" onclick="goPage('home')">
+            <i class="ti ti-brand-google"></i> Daftar dengan Google
+          </button>
+          <div class="link-t">Sudah punya akun? <span onclick="goPage('login')">Masuk</span></div>
+        </div>
+      </div>
+
+      <!-- HOME -->
+      <div class="page" id="home">
+        <div class="topbar">
+          <div>
+            <img src="data:image/png;base64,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" class="logo-img" alt="SAJAKIN" style="filter:none;height:32px;width:auto;">
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--ink3);margin-top:1px">Halo, Satria 👋</div>
+          </div>
+          <div class="tb-acts">
+            <div style="position:relative">
+              <button class="icon-btn" onclick="goPage('notif')"><i class="ti ti-bell"></i></button>
+              <div class="notif-badge" id="notifBadge">3</div>
+            </div>
+            <button class="icon-btn" onclick="goPage('profil')"><i class="ti ti-user"></i></button>
+          </div>
+        </div>
+        <div class="search-bar" onclick="goPage('search')">
+          <i class="ti ti-search"></i>
+          <input placeholder="Cari puisi, penulis, tema..." readonly style="cursor:pointer">
+        </div>
+        <div class="scroll-row" id="homeChips">
+          <div class="chip on" onclick="filterHome(this,'Semua')">Semua</div>
+          <div class="chip" onclick="filterHome(this,'Puisi')">Puisi</div>
+          <div class="chip" onclick="filterHome(this,'Cerpen')">Cerpen</div>
+          <div class="chip" onclick="filterHome(this,'Pantun')">Pantun</div>
+          <div class="chip" onclick="filterHome(this,'Esai')">Esai</div>
+        </div>
+        <div class="ai-strip" onclick="goPage('ai-reko')">
+          <div class="ai-ico"><i class="ti ti-sparkles"></i></div>
+          <div>
+            <div class="ai-lbl">AI Curated</div>
+            <div class="ai-txt">Rekomendasi untuk selera puitismu hari ini</div>
+          </div>
+          <i class="ti ti-chevron-right" style="color:#5a4e3a;margin-left:auto"></i>
+        </div>
+        <div class="sec-head">
+          <div class="sec-title">Terbaru</div>
+          <div class="sec-link" onclick="goPage('lihat-semua')">Lihat Semua</div>
+        </div>
+        <div id="homeKarya"></div>
+        <div style="height:12px"></div>
+        <div class="navbar">
+          <div class="nb on" onclick="switchTab(this,'home')"><i class="ti ti-home"></i>Beranda</div>
+          <div class="nb" onclick="switchTab(this,'peta')"><i class="ti ti-map-2"></i>Peta</div>
+          <div class="nb" onclick="switchTab(this,'write')"><i class="ti ti-edit"></i>Tulis</div>
+          <div class="nb" onclick="switchTab(this,'meter')"><i class="ti ti-trophy"></i>Meter</div>
+          <div class="nb" onclick="switchTab(this,'profil')"><i class="ti ti-user"></i>Profil</div>
+        </div>
+      </div>
+
+      <!-- SEARCH PAGE -->
+      <div class="page" id="search">
+        <div class="back-row" style="border-bottom:none;padding-bottom:8px">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <input class="inp" type="text" id="searchInput" placeholder="Cari puisi, penulis, tema..." style="flex:1" oninput="doSearch(this.value)" autofocus>
+        </div>
+        <div style="padding:0 20px;margin-bottom:12px">
+          <div style="font-size:12px;color:var(--ink3);margin-bottom:8px">Pencarian Populer</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px" id="searchTags">
+            <div class="chip" onclick="quickSearch('rindu')">rindu</div>
+            <div class="chip" onclick="quickSearch('alam')">alam</div>
+            <div class="chip" onclick="quickSearch('Jakarta')">Jakarta</div>
+            <div class="chip" onclick="quickSearch('pantun')">pantun</div>
+            <div class="chip" onclick="quickSearch('cinta')">cinta</div>
+          </div>
+        </div>
+        <div id="searchResults"></div>
+      </div>
+
+      <!-- DETAIL KARYA -->
+      <div class="page" id="detail">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Detail Karya</div>
+          <button class="icon-btn" style="margin-left:auto" onclick="openModal('shareModal')"><i class="ti ti-share"></i></button>
+        </div>
+        <div class="dtl-body" id="dtlBody">
+          <div class="dtl-genre" id="dtlGenre">Puisi Minimalis</div>
+          <div class="dtl-title" id="dtlTitle">Fragmentasi Rindu</div>
+          <div class="dtl-author">
+            <div class="ava" style="width:44px;height:44px;font-size:18px" id="dtlAva">B</div>
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--ink)" id="dtlAuthor">Baskara Putra</div>
+              <div style="font-size:12px;color:var(--ink3)" id="dtlLoc">Penyair · Jambi</div>
+            </div>
+            <button id="followBtn" style="margin-left:auto;background:var(--ink);color:var(--cream);border:none;padding:7px 18px;border-radius:100px;font-size:13px;cursor:pointer;transition:all .2s" onclick="toggleFollow(this)">Ikuti</button>
+          </div>
+          <div class="dtl-isi" id="dtlIsi"></div>
+        </div>
+        <div class="dtl-acts">
+          <button class="dtl-act" id="dtlLike" onclick="toggleDtlLike(this)"><i class="ti ti-heart"></i><span id="dtlLikeCount">150</span></button>
+          <button class="dtl-act" onclick="openKomentar()"><i class="ti ti-message-circle"></i>Komentar</button>
+          <button class="dtl-act" id="dtlSave" onclick="toggleDtlSave(this)"><i class="ti ti-bookmark"></i>Simpan</button>
+          <button class="dtl-act" onclick="openModal('shareModal')"><i class="ti ti-share"></i>Bagikan</button>
+        </div>
+      </div>
+
+      <!-- KOMENTAR -->
+      <div class="page" id="komentar">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Komentar</div>
+        </div>
+        <div style="flex:1;overflow-y:auto" id="komList">
+          <div class="kmt-item">
+            <div class="kmt-ava">A</div>
+            <div style="flex:1">
+              <div><span class="kmt-name">Andika P.</span><span class="kmt-time">1 jam lalu</span></div>
+              <div class="kmt-text">"Metafora ini sangat kuat! Saya suka cara kamu menggambarkan rindu sebagai selimut."</div>
+              <div class="kmt-footer">
+                <button class="kmt-act" onclick="toggleKmtLike(this)"><i class="ti ti-heart"></i> 12</button>
+                <button class="kmt-act" onclick="showToast('Membalas komentar...')">Balas</button>
+              </div>
+            </div>
+          </div>
+          <div class="kmt-item">
+            <div class="kmt-ava">F</div>
+            <div style="flex:1">
+              <div><span class="kmt-name">Faisal R.</span><span class="kmt-time">2 jam lalu</span></div>
+              <div class="kmt-text">Bait terakhir itu sungguh menghantam. Bravo!</div>
+              <div class="kmt-footer">
+                <button class="kmt-act" onclick="toggleKmtLike(this)"><i class="ti ti-heart"></i> 8</button>
+                <button class="kmt-act" onclick="showToast('Membalas komentar...')">Balas</button>
+              </div>
+            </div>
+          </div>
+          <div class="kmt-item">
+            <div class="kmt-ava">S</div>
+            <div style="flex:1">
+              <div><span class="kmt-name">Sari D.</span><span class="kmt-time">3 jam lalu</span></div>
+              <div class="kmt-text">Ini langsung masuk daftar favorit saya. Terima kasih sudah berbagi.</div>
+              <div class="kmt-footer">
+                <button class="kmt-act" onclick="toggleKmtLike(this)"><i class="ti ti-heart"></i> 5</button>
+                <button class="kmt-act" onclick="showToast('Membalas komentar...')">Balas</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kmt-input-wrap">
+          <input class="kmt-inp" placeholder="Tulis komentar..." id="kmtInp">
+          <button class="kmt-send" onclick="sendKomentar()"><i class="ti ti-send"></i></button>
+        </div>
+      </div>
+
+      <!-- WRITING STUDIO -->
+      <div class="page" id="write">
+        <div class="wr-top">
+          <div class="wr-logo">✍️ Studio Menulis</div>
+          <div class="wr-actions">
+            <button class="btn-draft" onclick="saveDraft()">Draft</button>
+            <button class="btn-pub" onclick="publishKarya()">Publikasikan</button>
+          </div>
+        </div>
+        <div class="wr-body">
+          <div class="genre-row" id="genreRow">
+            <div class="gtag on" onclick="selectGenre(this)">Puisi</div>
+            <div class="gtag" onclick="selectGenre(this)">Cerpen</div>
+            <div class="gtag" onclick="selectGenre(this)">Pantun</div>
+            <div class="gtag" onclick="selectGenre(this)">Esai</div>
+          </div>
+          <textarea class="wr-inp" rows="2" placeholder="Judul karya..." id="wrTitle"></textarea>
+          <div class="wr-div"></div>
+          <textarea class="wr-area" placeholder="Tuangkan kata-katamu di sini...&#10;&#10;Setiap baris adalah napas, setiap bait adalah jiwa." id="wrContent" oninput="updateCharCount()"></textarea>
+          <div class="char-count" id="charCount">0 / 500 karakter</div>
+          <div class="ai-box">
+            <div class="ai-box-lbl">Analisis AI <button class="ai-analyze-btn" onclick="runAnalysis()">Analisis Sekarang</button></div>
+            <div class="ai-m"><div class="ai-ml"><span>Keterbacaan</span><span style="color:var(--gold)" id="ai-keterbacaan">85%</span></div><div class="ai-bar-bg"><div class="ai-bar-fg" id="bar-keterbacaan" style="width:85%"></div></div></div>
+            <div class="ai-m"><div class="ai-ml"><span>Kekuatan Diksi</span><span style="color:var(--gold)" id="ai-diksi">72%</span></div><div class="ai-bar-bg"><div class="ai-bar-fg" id="bar-diksi" style="width:72%"></div></div></div>
+            <div class="ai-m"><div class="ai-ml"><span>Orisinalitas</span><span style="color:var(--gold)" id="ai-orisinalitas">91%</span></div><div class="ai-bar-bg"><div class="ai-bar-fg" id="bar-orisinalitas" style="width:91%"></div></div></div>
+            <div class="ai-m"><div class="ai-ml"><span>Potensi Jangkauan</span><span style="color:var(--gold)" id="ai-jangkauan">68%</span></div><div class="ai-bar-bg"><div class="ai-bar-fg" id="bar-jangkauan" style="width:68%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="page" id="success">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:40px;text-align:center">
+          <div class="suc-ico"><i class="ti ti-check" style="font-size:36px"></i></div>
+          <div style="font-family:'Playfair Display',serif;font-size:26px;color:var(--ink)">Karya Berhasil Dipublikasikan!</div>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.7">Karyamu kini dapat dibaca oleh ribuan penyair dari seluruh Nusantara.</div>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:8px">
+            <button class="btn-p" onclick="viewMyKarya()">Lihat Karya</button>
+            <button class="btn-o" onclick="goPage('home')">Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PETA SASTRA -->
+      <div class="page" id="peta">
+        <div class="topbar">
+          <div class="tb-logo">Peta Sastra</div>
+          <button class="icon-btn" onclick="showToast('Filter wilayah')"><i class="ti ti-adjustments-horizontal"></i></button>
+        </div>
+        <div class="peta-body">
+          <div class="scroll-row" style="margin-bottom:14px" id="petaChips">
+            <div class="chip on" onclick="filterPeta(this,'Semua')">Semua</div>
+            <div class="chip" onclick="filterPeta(this,'Puisi')">Puisi</div>
+            <div class="chip" onclick="filterPeta(this,'Cerpen')">Cerpen</div>
+            <div class="chip" onclick="filterPeta(this,'Pantun')">Pantun</div>
+          </div>
+          <div style="border-radius:var(--r2);overflow:hidden;margin-bottom:16px;border:1px solid var(--cream3)">
+            <svg viewBox="0 0 320 160" width="100%" style="display:block;background:#dfd5b8" id="petaSvg">
+              <ellipse cx="160" cy="82" rx="148" ry="58" fill="#cfc5a0" opacity=".7"/>
+              <path d="M38 98 Q62 76 96 82 Q128 88 146 72 Q164 56 196 68 Q224 78 256 62 Q274 56 284 72 Q290 88 272 98 Q244 114 202 108 Q156 102 118 110 Q80 118 58 106 Z" fill="#bfb090" opacity=".8"/>
+              <circle class="map-dot" cx="95" cy="90" r="11" fill="#c8a84b" onclick="goWilayah('JMB')"/>
+              <text x="95" y="94" text-anchor="middle" font-size="8" font-weight="600" font-family="DM Sans,sans-serif" fill="#1a1207" style="pointer-events:none">JMB</text>
+              <circle class="map-dot" cx="164" cy="74" r="12" fill="#c8a84b" onclick="goWilayah('JKT')"/>
+              <text x="164" y="78" text-anchor="middle" font-size="8" font-weight="600" font-family="DM Sans,sans-serif" fill="#1a1207" style="pointer-events:none">JKT</text>
+              <circle class="map-dot" cx="226" cy="70" r="9" fill="#c8a84b" opacity=".8" onclick="goWilayah('SBY')"/>
+              <text x="226" y="74" text-anchor="middle" font-size="7" font-family="DM Sans,sans-serif" fill="#1a1207" style="pointer-events:none">SBY</text>
+              <circle class="map-dot" cx="58" cy="78" r="8" fill="#c8a84b" opacity=".65" onclick="goWilayah('PDG')"/>
+              <text x="58" y="82" text-anchor="middle" font-size="7" font-family="DM Sans,sans-serif" fill="#1a1207" style="pointer-events:none">PDG</text>
+              <circle class="map-dot" cx="255" cy="86" r="7" fill="#c8a84b" opacity=".55" onclick="goWilayah('MKS')"/>
+              <text x="255" y="90" text-anchor="middle" font-size="6" font-family="DM Sans,sans-serif" fill="#1a1207" style="pointer-events:none">MKS</text>
+              <text x="160" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7a6a4a" font-style="italic">Nusantara Sastra</text>
+            </svg>
+          </div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px">Wilayah Aktif</div>
+          <div class="wcard" onclick="goWilayah('JMB')">
+            <div class="wico">JMB</div>
+            <div style="flex:1"><div class="wname">Provinsi Jambi</div><div class="wstats">120 penulis · 450 karya · Puisi populer</div></div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+          <div class="wcard" onclick="goWilayah('JKT')">
+            <div class="wico">JKT</div>
+            <div style="flex:1"><div class="wname">DKI Jakarta</div><div class="wstats">340 penulis · 1.2k karya · Cerpen populer</div></div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+          <div class="wcard" onclick="goWilayah('SBY')">
+            <div class="wico">SBY</div>
+            <div style="flex:1"><div class="wname">Jawa Timur</div><div class="wstats">210 penulis · 780 karya · Pantun populer</div></div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+          <div class="wcard" onclick="goWilayah('PDG')">
+            <div class="wico">PDG</div>
+            <div style="flex:1"><div class="wname">Sumatera Barat</div><div class="wstats">98 penulis · 320 karya · Pantun populer</div></div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+          <div class="wcard" onclick="goWilayah('MKS')">
+            <div class="wico">MKS</div>
+            <div style="flex:1"><div class="wname">Sulawesi Selatan</div><div class="wstats">75 penulis · 210 karya · Esai populer</div></div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nb" onclick="switchTab(this,'home')"><i class="ti ti-home"></i>Beranda</div>
+          <div class="nb on" onclick="switchTab(this,'peta')"><i class="ti ti-map-2"></i>Peta</div>
+          <div class="nb" onclick="switchTab(this,'write')"><i class="ti ti-edit"></i>Tulis</div>
+          <div class="nb" onclick="switchTab(this,'meter')"><i class="ti ti-trophy"></i>Meter</div>
+          <div class="nb" onclick="switchTab(this,'profil')"><i class="ti ti-user"></i>Profil</div>
+        </div>
+      </div>
+
+      <!-- WILAYAH DETAIL -->
+      <div class="page" id="wilayah">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title" id="wilayahTitle">Provinsi Jambi</div>
+        </div>
+        <div class="wil-hero" id="wilayahHero">
+          <div class="wil-tag">WILAYAH SASTRA</div>
+          <div class="wil-name" id="wilNama">Provinsi Jambi</div>
+          <div class="wil-sub" id="wilSub">Pusat sastra Melayu dan puisi kontemporer</div>
+          <div class="wil-stats">
+            <div class="wil-stat"><div class="wil-stat-n" id="wilPenulis">120</div><div class="wil-stat-l">Penulis</div></div>
+            <div class="wil-stat"><div class="wil-stat-n" id="wilKarya">450</div><div class="wil-stat-l">Karya</div></div>
+            <div class="wil-stat"><div class="wil-stat-n" id="wilGenre">Puisi</div><div class="wil-stat-l">Terpopuler</div></div>
+          </div>
+        </div>
+        <div style="padding:16px 20px">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px">Karya Unggulan</div>
+          <div class="kcard" onclick="openDetail('fragmentasi')" style="margin:0 0 14px">
+            <div class="kmeta">
+              <div class="ava">B</div>
+              <div><div class="kauthor">Baskara Putra</div><div class="ktime">Dari wilayah ini</div></div>
+              <div class="kbadge">Puisi</div>
+            </div>
+            <div class="ktitle">Fragmentasi Rindu</div>
+            <div class="kpreview">"Jika rindu bisa dilipat..."</div>
+            <div class="kacts" onclick="event.stopPropagation()">
+              <button class="kact"><i class="ti ti-heart"></i> 150</button>
+              <button class="kact"><i class="ti ti-message-circle"></i> 24</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SASTRAWAN METER -->
+      <div class="page" id="meter">
+        <div class="topbar"><div class="tb-logo">Sastrawan Meter</div></div>
+        <div class="meter-body">
+          <div class="lv-card">
+            <div class="lv-badge"><i class="ti ti-star-filled" style="font-size:14px;color:var(--gold)"></i><span>Level 7 dari 10</span></div>
+            <div class="lv-name">Sastrawan Maestro</div>
+            <div class="lv-sub">Dari goresan pena pertama hingga menjadi maestro kata-kata.</div>
+            <div class="lv-bar-bg"><div class="lv-bar-fg"></div></div>
+            <div class="lv-labels"><span>73% menuju Level 8</span><span style="color:var(--gold)">150 xp lagi</span></div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-c"><div class="stat-n">24</div><div class="stat-l">Total Karya</div></div>
+            <div class="stat-c"><div class="stat-n">1.2k</div><div class="stat-l">Total Pembaca</div></div>
+            <div class="stat-c"><div class="stat-n">850</div><div class="stat-l">Total Like</div></div>
+            <div class="stat-c"><div class="stat-n">42</div><div class="stat-l">Pengikut</div></div>
+          </div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:12px">Koleksi Badge</div>
+          <div class="badge-grid">
+            <div class="badge-c" onclick="showBadge('Penulis Aktif','🏅','Telah menerbitkan 10+ karya di platform SAJAKIN. Terus menulis!','Diraih')"><div class="badge-ico">🏅</div><div class="badge-n">Penulis Aktif</div></div>
+            <div class="badge-c" onclick="showBadge('100 Pembaca','📖','Karyamu telah dibaca oleh lebih dari 100 orang!','Diraih')"><div class="badge-ico">📖</div><div class="badge-n">100 Pembaca</div></div>
+            <div class="badge-c" onclick="showBadge('Karya Terfavorit','⭐','Salah satu karyamu masuk daftar favorit minggu ini!','Diraih')"><div class="badge-ico">⭐</div><div class="badge-n">Karya Terfavorit</div></div>
+            <div class="badge-c" style="opacity:.35" onclick="showBadge('500 Pembaca','🔒','Capai 500 total pembaca untuk membuka badge ini.','Terkunci')"><div class="badge-ico">🔒</div><div class="badge-n">500 Pembaca</div></div>
+            <div class="badge-c" style="opacity:.35" onclick="showBadge('Penyair Elite','🔒','Tulis 50 karya berkualitas tinggi untuk membuka badge ini.','Terkunci')"><div class="badge-ico">🔒</div><div class="badge-n">Penyair Elite</div></div>
+            <div class="badge-c" style="opacity:.35" onclick="showBadge('Maestro','🔒','Capai Level 10 untuk meraih gelar Maestro!','Terkunci')"><div class="badge-ico">🔒</div><div class="badge-n">Maestro</div></div>
+          </div>
+          <div class="leaderboard">
+            <div class="lb-title">Leaderboard Mingguan</div>
+            <div class="lb-item">
+              <div class="lb-rank">1</div>
+              <div class="ava" style="width:32px;height:32px;font-size:13px">L</div>
+              <div class="lb-name">Lara S. Orantisi</div>
+              <div class="lb-xp">980 XP</div>
+            </div>
+            <div class="lb-item" style="border:1.5px solid var(--gold)">
+              <div class="lb-rank">2</div>
+              <div class="ava" style="width:32px;height:32px;font-size:13px;background:var(--gold);color:var(--ink)">S</div>
+              <div class="lb-name">Satria (kamu)</div>
+              <div class="lb-xp" style="color:var(--gold)">850 XP</div>
+            </div>
+            <div class="lb-item">
+              <div class="lb-rank">3</div>
+              <div class="ava" style="width:32px;height:32px;font-size:13px">B</div>
+              <div class="lb-name">Baskara Putra</div>
+              <div class="lb-xp">720 XP</div>
+            </div>
+            <div class="lb-item">
+              <div class="lb-rank">4</div>
+              <div class="ava" style="width:32px;height:32px;font-size:13px">R</div>
+              <div class="lb-name">Rendra W.</div>
+              <div class="lb-xp">650 XP</div>
+            </div>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nb" onclick="switchTab(this,'home')"><i class="ti ti-home"></i>Beranda</div>
+          <div class="nb" onclick="switchTab(this,'peta')"><i class="ti ti-map-2"></i>Peta</div>
+          <div class="nb" onclick="switchTab(this,'write')"><i class="ti ti-edit"></i>Tulis</div>
+          <div class="nb on" onclick="switchTab(this,'meter')"><i class="ti ti-trophy"></i>Meter</div>
+          <div class="nb" onclick="switchTab(this,'profil')"><i class="ti ti-user"></i>Profil</div>
+        </div>
+      </div>
+
+      <!-- NOTIFIKASI -->
+      <div class="page" id="notif">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Notifikasi</div>
+          <button class="icon-btn" style="margin-left:auto;font-size:13px;width:auto;border-radius:100px;padding:0 12px;font-family:'DM Sans',sans-serif" onclick="markAllRead()">Tandai baca</button>
+        </div>
+        <div id="notifList">
+          <div class="notif-item" id="notif-1" onclick="readNotif('notif-1');openDetail('fragmentasi')">
+            <div class="notif-ava">B</div>
+            <div class="notif-txt"><strong>Baskara Putra</strong> menyukai karya Anda: <em>Fragmentasi Rindu</em><div class="notif-time">2 jam lalu</div></div>
+            <div class="ndot"></div>
+          </div>
+          <div class="notif-item" id="notif-2" onclick="readNotif('notif-2');openKomentar()">
+            <div class="notif-ava">A</div>
+            <div class="notif-txt"><strong>Andika P.</strong> berkomentar: <em>"Metafora ini sangat kuat!"</em><div class="notif-time">1 jam lalu</div></div>
+            <div class="ndot"></div>
+          </div>
+          <div class="notif-item" id="notif-3" onclick="readNotif('notif-3');showToast('Faisal R. mengikutimu')">
+            <div class="notif-ava">F</div>
+            <div class="notif-txt"><strong>Faisal R.</strong> mulai mengikuti Anda.<div class="notif-time">3 jam lalu</div></div>
+            <div class="ndot"></div>
+          </div>
+          <div class="notif-item" id="notif-4" onclick="readNotif('notif-4');openDetail('senja')">
+            <div class="notif-ava" style="background:var(--ink);color:var(--gold)"><i class="ti ti-sparkles" style="font-size:16px"></i></div>
+            <div class="notif-txt"><strong>AI SAJAKIN</strong> merekomendasikan: <em>Senja di Pelabuhan Kecil</em><div class="notif-time" style="color:var(--gold)">Baru</div></div>
+            <div class="ndot"></div>
+          </div>
+          <div class="notif-item read" id="notif-5" onclick="openDetail('fragmentasi')">
+            <div class="notif-ava">C</div>
+            <div class="notif-txt"><strong>Charil A.</strong> menyukai komentar Anda.<div class="notif-time">5 jam lalu</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFIL -->
+      <div class="page" id="profil">
+        <div class="ph">
+          <div class="ph-ava" onclick="showToast('Ubah foto profil')">S<div style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink)"><i class="ti ti-camera"></i></div></div>
+          <div class="ph-name">Satria</div>
+          <div class="ph-bio">Penyair amatir yang menemukan keindahan dalam sunyi.</div>
+          <div class="ph-stats">
+            <div class="ph-stat-wrap" onclick="goPage('karya-saya')"><div class="ph-stat-n">24</div><div class="ph-stat-l">Karya</div></div>
+            <div class="ph-stat-wrap" onclick="showToast('Daftar pengikut')"><div class="ph-stat-n">42</div><div class="ph-stat-l">Pengikut</div></div>
+            <div class="ph-stat-wrap" onclick="showToast('Daftar yang diikuti')"><div class="ph-stat-n">18</div><div class="ph-stat-l">Mengikuti</div></div>
+          </div>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row" onclick="goPage('karya-saya')"><i class="ti ti-books"></i><span class="mt">Karya Saya</span><i class="ti ti-chevron-right arr"></i></div>
+          <div class="menu-row" onclick="goPage('draft-saya')"><i class="ti ti-file-text"></i><span class="mt">Draft Saya</span><i class="ti ti-chevron-right arr"></i></div>
+          <div class="menu-row" onclick="goPage('meter')"><i class="ti ti-trophy"></i><span class="mt">Sastrawan Meter</span><i class="ti ti-chevron-right arr"></i></div>
+          <div class="menu-row" onclick="goPage('pengaturan')"><i class="ti ti-settings"></i><span class="mt">Pengaturan Akun</span><i class="ti ti-chevron-right arr"></i></div>
+          <div class="menu-row logout" onclick="openModal('logoutModal')"><i class="ti ti-logout"></i><span class="mt">Keluar Akun</span></div>
+        </div>
+        <div style="padding:8px 20px 16px;text-align:center;font-size:11px;color:var(--ink3)">SAJAKIN v1.0 · Platform Mikro-Sastra Nusantara</div>
+        <div class="navbar">
+          <div class="nb" onclick="switchTab(this,'home')"><i class="ti ti-home"></i>Beranda</div>
+          <div class="nb" onclick="switchTab(this,'peta')"><i class="ti ti-map-2"></i>Peta</div>
+          <div class="nb" onclick="switchTab(this,'write')"><i class="ti ti-edit"></i>Tulis</div>
+          <div class="nb" onclick="switchTab(this,'meter')"><i class="ti ti-trophy"></i>Meter</div>
+          <div class="nb on" onclick="switchTab(this,'profil')"><i class="ti ti-user"></i>Profil</div>
+        </div>
+      </div>
+
+      <!-- KARYA SAYA -->
+      <div class="page" id="karya-saya">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Karya Saya</div>
+          <button class="icon-btn" style="margin-left:auto" onclick="goPage('write')"><i class="ti ti-plus"></i></button>
+        </div>
+        <div class="karya-list">
+          <div class="kcard" onclick="openDetail('fragmentasi')" style="margin:0 0 14px">
+            <div class="kmeta">
+              <div class="ava">S</div>
+              <div><div class="kauthor">Satria (kamu)</div><div class="ktime">3 hari lalu</div></div>
+              <div class="kbadge">Puisi</div>
+            </div>
+            <div class="ktitle">Senja di Atas Atap</div>
+            <div class="kpreview">"Dari sini, kota tampak kecil. Masalah pun demikian..."</div>
+            <div class="kacts" onclick="event.stopPropagation()">
+              <button class="kact"><i class="ti ti-heart"></i> 45</button>
+              <button class="kact"><i class="ti ti-message-circle"></i> 8</button>
+              <button class="kact" onclick="showToast('Mengedit karya...');goPage(\'write\')"><i class="ti ti-edit"></i></button>
+              <button class="kact" style="margin-left:auto;color:var(--rose)" onclick="showToast('Karya dihapus')"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+          <div class="kcard" onclick="openDetail('kota')" style="margin:0 0 14px">
+            <div class="kmeta">
+              <div class="ava">S</div>
+              <div><div class="kauthor">Satria (kamu)</div><div class="ktime">1 minggu lalu</div></div>
+              <div class="kbadge">Cerpen</div>
+            </div>
+            <div class="ktitle">Warung Kopi Terakhir</div>
+            <div class="kpreview">"Pak Mansur menyeduh kopi untuk terakhir kalinya..."</div>
+            <div class="kacts" onclick="event.stopPropagation()">
+              <button class="kact"><i class="ti ti-heart"></i> 120</button>
+              <button class="kact"><i class="ti ti-message-circle"></i> 19</button>
+              <button class="kact" onclick="showToast('Mengedit karya...');goPage(\'write\')"><i class="ti ti-edit"></i></button>
+              <button class="kact" style="margin-left:auto;color:var(--rose)" onclick="showToast('Karya dihapus')"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAFT SAYA -->
+      <div class="page" id="draft-saya">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Draft Saya</div>
+          <button class="icon-btn" style="margin-left:auto" onclick="goPage('write')"><i class="ti ti-plus"></i></button>
+        </div>
+        <div id="draftList" style="padding:16px 20px">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--cream2);border:1px solid var(--cream3);border-radius:var(--r);margin-bottom:10px;cursor:pointer" onclick="loadDraft('Hujan di Bulan Maret','Cerpen','Rintik pertama jatuh tepat...')">
+            <div class="wico" style="background:var(--cream3)"><i class="ti ti-file-text" style="font-size:20px;color:var(--ink2)"></i></div>
+            <div style="flex:1">
+              <div class="wname">Hujan di Bulan Maret</div>
+              <div class="wstats">Cerpen · Terakhir diedit 1 jam lalu</div>
+            </div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--cream2);border:1px solid var(--cream3);border-radius:var(--r);margin-bottom:10px;cursor:pointer" onclick="loadDraft('Tanpa Judul','Puisi','(belum ada isi)')">
+            <div class="wico" style="background:var(--cream3)"><i class="ti ti-file-text" style="font-size:20px;color:var(--ink2)"></i></div>
+            <div style="flex:1">
+              <div class="wname">Tanpa Judul</div>
+              <div class="wstats">Puisi · Terakhir diedit kemarin</div>
+            </div>
+            <i class="ti ti-chevron-right" style="color:var(--ink3)"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div class="page" id="pengaturan">
+        <div class="back-row">
+          <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+          <div class="pg-title">Pengaturan Akun</div>
+        </div>
+        <div class="set-section">
+          <div class="set-title">Profil</div>
+          <div class="set-row">
+            <div><div class="set-label">Nama Pena</div></div>
+            <input class="set-inp" value="Satria" style="width:120px;margin:0">
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">Bio</div></div>
+          </div>
+          <textarea class="set-inp" style="height:60px">Penyair amatir yang menemukan keindahan dalam sunyi.</textarea>
+        </div>
+        <div class="set-section" style="border-top:1px solid var(--cream3)">
+          <div class="set-title">Notifikasi</div>
+          <div class="set-row">
+            <div><div class="set-label">Like pada karya</div><div class="set-sub">Notifikasi saat ada yang menyukai</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)" id="tog-1"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">Komentar baru</div><div class="set-sub">Notifikasi saat ada yang berkomentar</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)" id="tog-2"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">Pengikut baru</div><div class="set-sub">Notifikasi saat ada yang mengikuti</div></div>
+            <div class="toggle" onclick="toggleSwitch(this)" id="tog-3"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">Rekomendasi AI</div><div class="set-sub">Saran karya dari AI SAJAKIN</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)" id="tog-4"></div>
+          </div>
+        </div>
+        <div class="set-section" style="border-top:1px solid var(--cream3)">
+          <div class="set-title">Privasi</div>
+          <div class="set-row">
+            <div><div class="set-label">Profil Publik</div><div class="set-sub">Siapa saja bisa melihat profilmu</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">Tampilkan Statistik</div><div class="set-sub">Tampilkan jumlah pembaca & like</div></div>
+            <div class="toggle on" onclick="toggleSwitch(this)"></div>
+          </div>
+        </div>
+        <div style="padding:16px 20px 30px">
+          <button class="btn-p" onclick="showToast('Perubahan disimpan! ✓');goBack()">Simpan Perubahan</button>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+  </div><!-- /phone -->
+  <div style="font-size:11px;color:#8a7a5a;font-family:'DM Sans',sans-serif;text-align:center">Klik tombol di layar untuk navigasi antar halaman</div>
+</div><!-- /wrap -->
+
+<script>
+// ─── STATE ───
+let hist = [];
+let obIdx = 0;
+let notifCount = 3;
+
+// ─── KARYA DATA ───
+const karya = {
+  fragmentasi: {
+    genre:'Puisi Minimalis', title:'Fragmentasi Rindu',
+    ava:'B', author:'Baskara Putra', loc:'Penyair · Jambi', likes:150,
+    isi:`Jika rindu bisa dilipat,
+ia adalah selimut
+yang terlalu pendek
+untuk malam yang panjang.
+
+Aku merentangkannya
+dari ujung ke ujung,
+tapi tetap saja—
+kakiku menggigil
+di tepi kenangan.
+
+Dan kau,
+masih tidur nyenyak
+tanpa tahu
+betapa dinginnya
+menjadi yang ditinggalkan.`
+  },
+  kota: {
+    genre:'Balada Bebas', title:'Kota Tanpa Nama',
+    ava:'L', author:'Lara S. Orantisi', loc:'Penulis · Jakarta', likes:88,
+    isi:`Aku berjalan di antara nama-nama jalan
+yang tidak pernah sungguh-sungguh aku hafal.
+
+Setiap persimpangan adalah pilihan
+yang belum pernah aku buat.
+
+Kota ini tumbuh tanpa izinku,
+melingkariku dengan kebisingan
+yang terdengar seperti kesunyian
+jika kamu cukup lama berdiam.
+
+Di pojok warung kopi yang sama,
+aku bertanya kepada diri sendiri:
+kota ini milik siapa?`
+  },
+  sepi: {
+    genre:'Pantun', title:'Sepi yang Berdenting',
+    ava:'R', author:'Rendra W.', loc:'Penyair · Yogyakarta', likes:212,
+    isi:`Kalau ada jarum yang patah,
+jangan simpan di dalam peti.
+Kalau ada kata yang salah,
+jangan simpan dalam hati.
+
+Burung kenari berkicau merdu,
+hinggap di dahan bunga seruni.
+Rindu itu indah terasa malu,
+bila tak ada yang kau nanti.`
+  },
+  senja: {
+    genre:'Puisi', title:'Senja di Pelabuhan Kecil',
+    ava:'D', author:'Dian Pertiwi', loc:'Penyair · Sulawesi', likes:312,
+    isi:`Perahu-perahu pulang
+membawa bau asin
+dan cerita yang tidak
+selesai diceritakan.
+
+Di pelabuhan kecil ini
+waktu bergerak perlahan
+seperti air di antara
+batu-batu yang terbiasa sepi.
+
+Aku ingin jadi nelayan—
+bukan untuk ikannya,
+tapi untuk alasan
+pulang setiap senja.`
+  }
+};
+
+const wilayahData = {
+  JMB: {title:'Provinsi Jambi', nama:'Provinsi Jambi', sub:'Pusat sastra Melayu dan puisi kontemporer', penulis:'120', karya:'450', genre:'Puisi'},
+  JKT: {title:'DKI Jakarta', nama:'DKI Jakarta', sub:'Metropolitan dengan cerpen dan prosa urban', penulis:'340', karya:'1.2k', genre:'Cerpen'},
+  SBY: {title:'Jawa Timur', nama:'Jawa Timur', sub:'Tradisi pantun dan kesusasteraan Jawa', penulis:'210', karya:'780', genre:'Pantun'},
+  PDG: {title:'Sumatera Barat', nama:'Sumatera Barat', sub:'Surga pantun Minang dan syair tradisional', penulis:'98', karya:'320', genre:'Pantun'},
+  MKS: {title:'Sulawesi Selatan', nama:'Sulawesi Selatan', sub:'Esai budaya dan puisi kontemporer Sulawesi', penulis:'75', karya:'210', genre:'Esai'},
+};
+
+// ─── NAVIGATION ───
+function goPage(id) {
+  const cur = document.querySelector('.page.active');
+  if (cur) hist.push(cur.id);
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goBack() {
+  if (hist.length) {
+    const prev = hist.pop();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+  }
+}
+
+function switchTab(el, pageId) {
+  goPage(pageId);
+  // sync all navbars
+  document.querySelectorAll('.nb').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${pageId}'`)) {
+      n.classList.add('on');
+    } else {
+      n.classList.remove('on');
+    }
+  });
+}
+
+// ─── ONBOARDING ───
+function nextSlide() {
+  obIdx++;
+  if (obIdx >= 3) { goPage('login'); return; }
+  document.getElementById('ob-slides').style.transform = `translateX(-${obIdx*33.333}%)`;
+  document.querySelectorAll('.ob-dot').forEach((d,i) => d.classList.toggle('on', i===obIdx));
+}
+
+// ─── LOGIN ───
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('Isi email dan kata sandi terlebih dahulu'); return; }
+  showToast('Selamat datang kembali, Satria! 👋');
+  goPage('home');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ─── MODAL ───
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  const m = document.getElementById(id);
+  m.classList.remove('show');
+  m.style.display = 'none';
+}
+
+// ─── LIKE / SAVE ───
+function toggleLike(btn, id) {
+  const isLiked = btn.classList.contains('liked');
+  btn.classList.toggle('liked');
+  const span = btn.querySelector('span');
+  const n = parseInt(span.textContent);
+  span.textContent = isLiked ? n - 1 : n + 1;
+  const icon = btn.querySelector('i');
+  icon.className = isLiked ? 'ti ti-heart' : 'ti ti-heart-filled';
+  if (!isLiked) showToast('Ditambahkan ke favorit ❤️');
+}
+
+function toggleSave(btn) {
+  btn.classList.toggle('saved');
+  const icon = btn.querySelector('i');
+  icon.className = btn.classList.contains('saved') ? 'ti ti-bookmark-filled' : 'ti ti-bookmark';
+  showToast(btn.classList.contains('saved') ? 'Disimpan ke koleksi 🔖' : 'Dihapus dari koleksi');
+}
+
+function toggleDtlLike(btn) {
+  btn.classList.toggle('liked');
+  const span = document.getElementById('dtlLikeCount');
+  const n = parseInt(span.textContent);
+  const isLiked = btn.classList.contains('liked');
+  span.textContent = isLiked ? n + 1 : n - 1;
+  btn.querySelector('i').className = isLiked ? 'ti ti-heart-filled' : 'ti ti-heart';
+  if (isLiked) showToast('Ditambahkan ke favorit ❤️');
+}
+
+function toggleDtlSave(btn) {
+  btn.classList.toggle('saved');
+  btn.querySelector('i').className = btn.classList.contains('saved') ? 'ti ti-bookmark-filled' : 'ti ti-bookmark';
+  btn.childNodes[2].textContent = btn.classList.contains('saved') ? 'Tersimpan' : 'Simpan';
+  showToast(btn.classList.contains('saved') ? 'Disimpan ke koleksi 🔖' : 'Dihapus dari koleksi');
+}
+
+function toggleFollow(btn) {
+  const following = btn.textContent === 'Mengikuti';
+  btn.textContent = following ? 'Ikuti' : 'Mengikuti';
+  btn.style.background = following ? 'var(--ink)' : 'transparent';
+  btn.style.color = following ? 'var(--cream)' : 'var(--ink)';
+  btn.style.border = following ? 'none' : '1.5px solid var(--cream3)';
+  showToast(following ? 'Berhenti mengikuti' : 'Mengikuti penulis ini ✓');
+}
+
+// ─── DETAIL ───
+function openDetail(id) {
+  const k = karya[id] || karya.fragmentasi;
+  document.getElementById('dtlGenre').textContent = k.genre;
+  document.getElementById('dtlTitle').textContent = k.title;
+  document.getElementById('dtlAva').textContent = k.ava;
+  document.getElementById('dtlAuthor').textContent = k.author;
+  document.getElementById('dtlLoc').textContent = k.loc;
+  document.getElementById('dtlLikeCount').textContent = k.likes;
+  document.getElementById('dtlIsi').textContent = k.isi;
+  // reset states
+  const dtlLike = document.getElementById('dtlLike');
+  const dtlSave = document.getElementById('dtlSave');
+  dtlLike.classList.remove('liked');
+  dtlLike.querySelector('i').className = 'ti ti-heart';
+  dtlSave.classList.remove('saved');
+  dtlSave.querySelector('i').className = 'ti ti-bookmark';
+  document.getElementById('followBtn').textContent = 'Ikuti';
+  document.getElementById('followBtn').style.background = 'var(--ink)';
+  document.getElementById('followBtn').style.color = 'var(--cream)';
+  document.getElementById('followBtn').style.border = 'none';
+  goPage('detail');
+}
+
+// ─── KOMENTAR ───
+function openKomentar() {
+  goPage('komentar');
+}
+
+function sendKomentar() {
+  const inp = document.getElementById('kmtInp');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const list = document.getElementById('komList');
+  const item = document.createElement('div');
+  item.className = 'kmt-item';
+  item.innerHTML = `
+    <div class="kmt-ava" style="background:var(--gold);color:var(--ink)">S</div>
+    <div style="flex:1">
+      <div><span class="kmt-name">Satria (kamu)</span><span class="kmt-time">Baru saja</span></div>
+      <div class="kmt-text">${txt}</div>
+      <div class="kmt-footer">
+        <button class="kmt-act" onclick="toggleKmtLike(this)"><i class="ti ti-heart"></i> 0</button>
+        <button class="kmt-act" onclick="showToast('Membalas komentar...')">Balas</button>
+      </div>
+    </div>`;
+  list.appendChild(item);
+  inp.value = '';
+  list.scrollTop = list.scrollHeight;
+  showToast('Komentar dikirim ✓');
+}
+
+function toggleKmtLike(btn) {
+  btn.classList.toggle('liked');
+  const parts = btn.innerHTML.split(' ');
+  const n = parseInt(parts[1]) || 0;
+  btn.querySelector('i').className = btn.classList.contains('liked') ? 'ti ti-heart-filled' : 'ti ti-heart';
+  btn.innerHTML = `<i class="${btn.classList.contains('liked')?'ti ti-heart-filled':'ti ti-heart'}"></i> ${btn.classList.contains('liked') ? n+1 : n-1}`;
+  btn.classList.toggle('liked');
+}
+
+// ─── WRITE ───
+function selectGenre(el) {
+  document.querySelectorAll('#genreRow .gtag').forEach(g => g.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function updateCharCount() {
+  const len = document.getElementById('wrContent').value.length;
+  const el = document.getElementById('charCount');
+  el.textContent = `${len} / 500 karakter`;
+  el.classList.toggle('warn', len > 450);
+}
+
+function runAnalysis() {
+  const ids = ['keterbacaan','diksi','orisinalitas','jangkauan'];
+  const vals = [70+Math.floor(Math.random()*25), 60+Math.floor(Math.random()*30), 80+Math.floor(Math.random()*18), 55+Math.floor(Math.random()*35)];
+  ids.forEach((id, i) => {
+    document.getElementById('ai-'+id).textContent = vals[i]+'%';
+    document.getElementById('bar-'+id).style.width = vals[i]+'%';
+  });
+  showToast('Analisis AI selesai ✓');
+}
+
+function saveDraft() {
+  const title = document.getElementById('wrTitle').value || 'Tanpa Judul';
+  showToast(`Draft "${title}" disimpan ✓`);
+}
+
+function publishKarya() {
+  const title = document.getElementById('wrTitle').value;
+  const content = document.getElementById('wrContent').value;
+  if (!title.trim()) { showToast('Isi judul karya terlebih dahulu'); return; }
+  if (!content.trim()) { showToast('Isi konten karya terlebih dahulu'); return; }
+  // Simpan karya yang ditulis sebagai karya user saat ini
+  const genre = document.querySelector('#genreRow .gtag.on')?.textContent || 'Puisi';
+  window._myKarya = { title, content, genre };
+  goPage('success');
+}
+
+// ─── FILTER CHIPS ───
+
+const allKarya = [
+  {id:'fragmentasi', author:'Baskara Putra', ava:'B', time:'2 jam lalu', badge:'Puisi Minimalis', genre:'Puisi', title:'Fragmentasi Rindu', preview:'"Jika rindu bisa dilipat, ia adalah selimut yang terlalu pendek untuk malam yang panjang..."', likes:150, comments:24, likeId:'h1'},
+  {id:'kota', author:'Lara S. Orantisi', ava:'L', time:'5 jam lalu', badge:'Balada Bebas', genre:'Balada', title:'Kota Tanpa Nama', preview:'"Aku berjalan di antara nama-nama jalan yang tidak pernah sungguh-sungguh aku hafal..."', likes:88, comments:11, likeId:'h2'},
+  {id:'sepi', author:'Rendra W.', ava:'R', time:'8 jam lalu', badge:'Pantun', genre:'Pantun', title:'Sepi yang Berdenting', preview:'"Kalau ada jarum yang patah, jangan simpan di dalam peti..."', likes:212, comments:36, likeId:'h3'},
+  {id:'senja', author:'Dian Pertiwi', ava:'D', time:'10 jam lalu', badge:'Puisi', genre:'Puisi', title:'Senja di Pelabuhan Kecil', preview:'"Kapal-kapal itu tidak pernah benar-benar pergi. Mereka hanya memilih sisi lain dari langit..."', likes:97, comments:14, likeId:'h4'},
+  {id:'fragmentasi', author:'Maya Kirana', ava:'M', time:'12 jam lalu', badge:'Cerpen', genre:'Cerpen', title:'Warung di Ujung Jalan', preview:'"Setiap pagi Mbak Lastri membuka warungnya pukul lima. Tidak pernah terlambat, meski tidak ada yang menunggunya..."', likes:63, comments:9, likeId:'h5'},
+  {id:'kota', author:'Hendra Saputra', ava:'H', time:'15 jam lalu', badge:'Esai', genre:'Esai', title:'Tentang Hujan dan Kenangan', preview:'"Hujan tidak memiliki ingatan, tetapi manusia selalu mengaitkannya dengan sesuatu yang pernah terasa..."', likes:44, comments:6, likeId:'h6'},
+  {id:'sepi', author:'Nadia Fitri', ava:'N', time:'18 jam lalu', badge:'Pantun', genre:'Pantun', title:'Pantun Sepasang Merpati', preview:'"Merpati terbang ke awan tinggi, singgah sejenak di dahan mangga. Cinta sejati tak perlu janji, hadir saja dalam sepi..."', likes:178, comments:31, likeId:'h7'},
+  {id:'fragmentasi', author:'Arka Dwiputra', ava:'A', time:'1 hari lalu', badge:'Balada', genre:'Balada', title:'Lagu untuk Ibu', preview:'"Di tanganmu ada dunia yang tidak pernah diceritakan. Di matamu ada doa yang tidak pernah diucapkan..."', likes:305, comments:52, likeId:'h8'},
+  {id:'kota', author:'Sari Wulandari', ava:'S', time:'1 hari lalu', badge:'Cerpen', genre:'Cerpen', title:'Hujan Pertama di November', preview:'"Ia selalu datang di hari yang salah, seperti perasaan yang tidak pernah tepat waktu..."', likes:134, comments:22, likeId:'h9'},
+  {id:'fragmentasi', author:'Genta Pratama', ava:'G', time:'2 hari lalu', badge:'Esai', genre:'Esai', title:'Filsafat Kopi Pagi', preview:'"Ada yang bilang kopi itu pahit. Tapi mungkin lidah kita yang belum belajar menerima..."', likes:57, comments:8, likeId:'h10'},
+];
+
+function renderKarya(list, containerId) {
+  const c = document.getElementById(containerId);
+  if (!list.length) {
+    c.innerHTML = '<div style="text-align:center;padding:48px 20px;color:var(--ink3);font-size:14px"><i class="ti ti-books" style="font-size:40px;display:block;margin-bottom:12px;opacity:.3"></i>Belum ada karya dalam kategori ini.</div>';
+    return;
+  }
+  c.innerHTML = list.map(k => `
+    <div class="kcard" onclick="openDetail('${k.id}')" style="margin:0 0 12px">
+      <div class="kmeta">
+        <div class="ava">${k.ava}</div>
+        <div><div class="kauthor">${k.author}</div><div class="ktime">${k.time}</div></div>
+        <div class="kbadge">${k.badge}</div>
+      </div>
+      <div class="ktitle">${k.title}</div>
+      <div class="kpreview">${k.preview}</div>
+      <div class="kacts" onclick="event.stopPropagation()">
+        <button class="kact" id="like-${k.likeId}" onclick="toggleLike(this,'${k.likeId}')"><i class="ti ti-heart"></i> <span>${k.likes}</span></button>
+        <button class="kact" onclick="openKomentar()"><i class="ti ti-message-circle"></i> ${k.comments}</button>
+        <button class="kact" id="save-${k.likeId}" onclick="toggleSave(this)"><i class="ti ti-bookmark"></i></button>
+        <button class="kact" style="margin-left:auto" onclick="openModal('shareModal')"><i class="ti ti-share"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function filterHome(el, cat) {
+  document.querySelectorAll('#homeChips .chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  const filtered = cat === 'Semua' ? allKarya : allKarya.filter(k => k.genre === cat);
+  renderKarya(filtered, 'homeKarya');
+}
+
+function filterLS(el, cat) {
+  document.querySelectorAll('#lsChips .chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  const filtered = cat === 'Semua' ? allKarya : allKarya.filter(k => k.genre === cat);
+  document.getElementById('lsCount').textContent = 'Menampilkan ' + filtered.length + ' karya';
+  renderKarya(filtered, 'lsBody');
+}
+
+
+function filterPeta(el, cat) {
+  document.querySelectorAll('#petaChips .chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  showToast(`Filter peta: ${cat}`);
+}
+
+// ─── PETA / WILAYAH ───
+function goWilayah(code) {
+  const d = wilayahData[code];
+  if (!d) return;
+  document.getElementById('wilayahTitle').textContent = d.title;
+  document.getElementById('wilNama').textContent = d.nama;
+  document.getElementById('wilSub').textContent = d.sub;
+  document.getElementById('wilPenulis').textContent = d.penulis;
+  document.getElementById('wilKarya').textContent = d.karya;
+  document.getElementById('wilGenre').textContent = d.genre;
+  goPage('wilayah');
+}
+
+// ─── SHARE ───
+function shareAction(msg) {
+  closeModal('shareModal');
+  showToast(msg);
+}
+
+// ─── SEARCH ───
+const searchData = [
+  {title:'Fragmentasi Rindu', author:'Baskara Putra', genre:'Puisi', id:'fragmentasi'},
+  {title:'Kota Tanpa Nama', author:'Lara S. Orantisi', genre:'Balada', id:'kota'},
+  {title:'Sepi yang Berdenting', author:'Rendra W.', genre:'Pantun', id:'sepi'},
+  {title:'Senja di Pelabuhan Kecil', author:'Dian Pertiwi', genre:'Puisi', id:'senja'},
+];
+
+function doSearch(q) {
+  const res = document.getElementById('searchResults');
+  if (!q.trim()) { res.innerHTML = ''; return; }
+  const found = searchData.filter(k =>
+    k.title.toLowerCase().includes(q.toLowerCase()) ||
+    k.author.toLowerCase().includes(q.toLowerCase()) ||
+    k.genre.toLowerCase().includes(q.toLowerCase())
+  );
+  if (!found.length) {
+    res.innerHTML = `<div class="search-empty">Tidak ada hasil untuk "<strong>${q}</strong>"</div>`;
+    return;
+  }
+  res.innerHTML = found.map(k => `
+    <div class="search-result-item" onclick="openDetail('${k.id}')">
+      <div class="sr-ico">${k.author[0]}</div>
+      <div>
+        <div class="sr-title">${k.title}</div>
+        <div class="sr-meta">${k.author} · ${k.genre}</div>
+      </div>
+    </div>`).join('');
+}
+
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  doSearch(q);
+}
+
+// ─── NOTIFIKASI ───
+function readNotif(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const dot = el.querySelector('.ndot');
+  if (dot) { dot.remove(); notifCount = Math.max(0, notifCount-1); updateNotifBadge(); }
+  el.classList.add('read');
+}
+
+function markAllRead() {
+  document.querySelectorAll('.ndot').forEach(d => d.remove());
+  document.querySelectorAll('.notif-item').forEach(n => n.classList.add('read'));
+  notifCount = 0;
+  updateNotifBadge();
+  showToast('Semua notifikasi ditandai dibaca ✓');
+}
+
+function updateNotifBadge() {
+  const badge = document.getElementById('notifBadge');
+  if (notifCount > 0) { badge.textContent = notifCount; badge.style.display='block'; }
+  else badge.style.display = 'none';
+}
+
+// ─── METER / BADGE ───
+function showBadge(name, icon, desc, status) {
+  const content = document.getElementById('badgeModalContent');
+  const isLocked = status === 'Terkunci';
+  content.innerHTML = `
+    <div class="modal-handle"></div>
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:56px;margin-bottom:12px">${icon}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px">${name}</div>
+      <div style="display:inline-block;padding:4px 14px;border-radius:100px;background:${isLocked?'var(--cream2)':'rgba(74,124,92,.15)'};color:${isLocked?'var(--ink3)':'var(--sage)'};font-size:12px;margin-bottom:14px">${status}</div>
+      <div style="font-size:14px;color:var(--ink2);line-height:1.7">${desc}</div>
+    </div>
+    <button class="btn-o" onclick="closeModal('badgeModal')">Tutup</button>`;
+  openModal('badgeModal');
+}
+
+// ─── PROFIL ───
+function doLogout() {
+  closeModal('logoutModal');
+  showToast('Sampai jumpa, Satria! 👋');
+  setTimeout(() => { hist=[]; goPage('login'); }, 800);
+}
+
+// ─── SETTINGS TOGGLE ───
+function toggleSwitch(el) {
+  el.classList.toggle('on');
+  showToast(el.classList.contains('on') ? 'Notifikasi diaktifkan ✓' : 'Notifikasi dinonaktifkan');
+}
+
+// ─── DRAFT LOAD ───
+function loadDraft(title, genre, content) {
+  goPage('write');
+  document.getElementById('wrTitle').value = title;
+  document.getElementById('wrContent').value = content;
+  document.querySelectorAll('#genreRow .gtag').forEach(g => {
+    g.classList.toggle('on', g.textContent === genre);
+  });
+  showToast(`Draft "${title}" dibuka ✓`);
+}
+
+// ─── AI REKO MOOD ───
+function selectMood(el, mood) {
+  document.querySelectorAll('.ai-mood').forEach(m => m.classList.remove('on'));
+  el.classList.add('on');
+  showToast(`Menyesuaikan rekomendasi untuk mood: ${mood}...`);
+}
+
+// ─── LIHAT SEMUA FILTER ───
+const lsSorts = ['Terbaru', 'Terpopuler', 'Tersimpan'];
+let lsSortIdx = 0;
+// filterLS moved above
+function cycleLsSort() {
+  lsSortIdx = (lsSortIdx + 1) % lsSorts.length;
+  document.getElementById('lsSortLabel').textContent = lsSorts[lsSortIdx];
+  showToast(`Diurutkan: ${lsSorts[lsSortIdx]}`);
+}
+
+
+function viewMyKarya() {
+  const k = window._myKarya;
+  if (!k) { goPage('detail'); return; }
+  // Populate detail page with user's own written work
+  document.getElementById('dtlGenre').textContent = k.genre;
+  document.getElementById('dtlTitle').textContent = k.title;
+  document.getElementById('dtlAva').textContent = 'S';
+  document.getElementById('dtlAuthor').textContent = 'Satria (kamu)';
+  document.getElementById('dtlLoc').textContent = 'Penulis · Jambi';
+  document.getElementById('dtlLikeCount').textContent = '0';
+  document.getElementById('dtlIsi').textContent = k.content;
+  // reset states
+  const dtlLike = document.getElementById('dtlLike');
+  const dtlSave = document.getElementById('dtlSave');
+  dtlLike.classList.remove('liked');
+  dtlLike.querySelector('i').className = 'ti ti-heart';
+  dtlSave.classList.remove('saved');
+  dtlSave.querySelector('i').className = 'ti ti-bookmark';
+  const followBtn = document.getElementById('followBtn');
+  followBtn.style.display = 'none';
+  goPage('detail');
+}
+
+// ─── INIT ───
+setTimeout(() => goPage('onboard'), 2200);
+// init home karya
+renderKarya(allKarya, 'homeKarya');
+renderKarya(allKarya, 'lsBody');
+</script>
+</body>
+</html>
